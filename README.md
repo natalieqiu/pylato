@@ -16,7 +16,7 @@ this works by taking a midi file and turning the first voice into a sequence of 
 ## Implemented so far:
 right now i'm only scanning, parsing, and interpreting these tokens.
 
-* print = `do so la|le` <- from origional languange 
+* print = `do la so` <- from origional languange 
 * values
   * string: `mi fa|fi`
   * number: `mi so`
@@ -37,10 +37,10 @@ right now i'm only scanning, parsing, and interpreting these tokens.
 
   valid statements:
 ``` pseudovelato
-print string 72 enddigit 105 enddigit 33 endvalue 
-print number 1234567890 endvalue
-print boolean (do-fi) endvalue
-print boolean (so-ti) endvalue
+print val_string 72 enddigit 105 enddigit 33 endvalue 
+print val_number 1234567890 endvalue
+print val_boolean (do-fi) endvalue
+print val_boolean (so-ti) endvalue
 ```
 output should be:
 ```aiignore
@@ -53,7 +53,8 @@ True
 since this is essentially decoding an Array, im making the executive descision to make the scanner also parse. there is no parse tree right now. this is imperitive programming at its finest. how are we gonna do blocks and variables in the future? idk.  
 
 ## to do
-* math: in the format of `value math value`
+* binary math operators : in the format of `math v1 v2`.
+_in this format, we know all of these operators shhould be followed by 2 val_somethings_
   * addition `so se|so|si me|mi` 
   * subtracton `so se|so|si rah|re`
   * multiplication `so se|so|si so`
@@ -66,8 +67,8 @@ since this is essentially decoding an Array, im making the executive descision t
 * value:
   * variable `mi re|rah`
 ```aiignore
-varname 18374 endvalue <- number 3 endvalue addition number 4 endvalue 
-print variable 18374 endvalue
+varname 18374 endvalue <- addition val_number 3 endvalue val_number 4 endvalue 
+print val_variable 18374 endvalue
 ```
 out:
 ```aiignore
@@ -76,35 +77,41 @@ out:
 _bugs to deal with: undefined variable being called with variable_ 
 
 ### logical operators:
+unary:
+* NOT `re|rah so`
+
+binary: _still in `op val1 val2` format..._
 * EQUALT0 (==) `re|rah re|rah`
 * GREATERTHAN > `re|rah me|mi`
 * LESSTHAN < `re|rah fa|fi`
-* NOT `re|rah so`
 * AND `re|rah le|la`
 * OR `re|rah te|ti`
 ```aiignore
-print string 33 endvalue EQUALT0 number 33 endvalue
-print boolean me endvalue EQUALTO print boolean mi endvalue
+print val_string 33 endvalue EQUALT0 val_number 33 endvalue
+print val_boolean me endvalue EQUALTO val_boolean mi endvalue
 
-print boolean fi endvalue AND print boolean fa endvalue
+print val_boolean fi endvalue AND print boolean fa endvalue
 ```
 out:
 ```aiignore
-FALSE
+FALSE <-- pylato is strongly typed
 TRUE
 
 False
 ```
 
 ### control 
+if and while are functions that check for a boolean condition.
 * if `do mi so`
-* then `do mi fa` <- new!! 
-* else `do mi la`
 * while `do mi mi`
-* {}
+
+else can be attached to an if. it should not exist alone.
+* else `do mi la`
+then 
+* then `do mi fa` <- new!! 
 ```
-varname 0 endvalue <- number 0 endvalue
-if true AND false then variable 0 endvalue <- variable 0 endvalue ADDITION number 4 endvalue
+varname 0 endvalue <- val_number 0 endvalue
+if AND (true false) then (variable 0 endvalue <- variable 0 endvalue ADDITION number 4 endvalue)
 else if true OR false then 0 <- 0 + 2
 else 0 <- 0 + 1
 
@@ -117,3 +124,7 @@ out:
 3
 7!7!7!....
 ```
+## changing the root note
+
+## function definiton, blocks (for more complex conditions)
+* define function `do la mi|me`
