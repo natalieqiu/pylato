@@ -49,6 +49,8 @@ Hi!
 False
 True
 ```
+### design challenges and problems
+since this is essentially decoding an Array, im making the executive descision to make the scanner also parse. there is no parse tree right now. this is imperitive programming at its finest. how are we gonna do blocks and variables in the future? idk.  
 
 ## to do
 * math: in the format of `value math value`
