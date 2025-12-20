@@ -65,7 +65,22 @@ def grabNextToken(subarray):
     # return length of tuple (how much to move index by) and the token value
     return (-1, "error")
 
-def parseValue(arr):
+def parseBoolean(arr):
     ## parse the value, and return the length of the value (how much to move index by)
+    #easiest one. just check start of seq and ignore til end
+
+    return (-1, "unparsable")
+def parseNumber(arr):
+    ## parse the value, and return the length of the value (how much to move index by)
+    # second easiest. split among ti or te and then grab the didgets.
+    splitarr = arr.split("10").split("11")
+
+    ####so.... string add digits, then convert to number?
+
+    return (-1, "unparsable")
+
+def parseString(arr):
+    ## parse the value, and return the length of the value (how much to move index by)
+    #like numbers but ord every digit
 
     return (-1, "unparsable")
